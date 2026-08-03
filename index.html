@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeBox — Recipe Hub</title>
+  <meta name="description" content="RecipeBox is a recipe hub with search, category filters, favorites and step-by-step cooking guides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="_shared/assistant.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#"><i class="fa-solid fa-utensils logo-i"></i>Recipe<span class="accent">Box</span></a>
+      <button class="fav-btn" id="favBtn"><i class="fa-solid fa-heart"></i> Favorites <span class="fav-count" id="favCount">0</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill"><i class="fa-solid fa-fire"></i> Cook something amazing</span>
+      <h1>Your <span class="grad">recipe</span> library</h1>
+      <p>Search dishes, filter by meal type, save your favorites, and follow simple step-by-step guides.</p>
+      <form class="search-box" id="searchForm">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="text" placeholder="Search recipes, e.g. pasta, curry, pancakes..." autocomplete="off">
+        <button type="button" id="randomBtn" title="Surprise me"><i class="fa-solid fa-shuffle"></i></button>
+      </form>
+      <div class="filters" id="filters">
+        <button class="f-btn active" data-f="all">All</button>
+        <button class="f-btn" data-f="breakfast">Breakfast</button>
+        <button class="f-btn" data-f="lunch">Lunch</button>
+        <button class="f-btn" data-f="dinner">Dinner</button>
+        <button class="f-btn" data-f="dessert">Dessert</button>
+        <button class="f-btn" data-f="vegan">Vegan</button>
+      </div>
+    </section>
+
+    <section class="rec-grid" id="recGrid"></section>
+    <p id="emptyMsg" class="empty" hidden>No recipes match. Try another search!</p>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <img id="mImg" class="modal-img" alt="recipe">
+      <div class="modal-body">
+        <div class="m-top">
+          <h2 id="mTitle"></h2>
+          <button id="mFav" class="m-fav" aria-label="Toggle favorite"><i class="fa-solid fa-heart"></i></button>
+        </div>
+        <div class="m-meta" id="mMeta"></div>
+        <h4><i class="fa-solid fa-basket-shopping"></i> Ingredients</h4>
+        <ul class="m-ing" id="mIng"></ul>
+        <h4><i class="fa-solid fa-list-ol"></i> Steps</h4>
+        <ol class="m-steps" id="mSteps"></ol>
+      </div>
+    </div>
+  </div>
+
+    <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="f-brand">
+        <h3><i class="fa-solid fa-utensils"></i>Recipe<span class="accent">Box</span></h3>
+        <p>Cook happy, eat happy — your recipe library.</p>
+        <div class="f-social">
+          <a href="https://github.com/remshabangash" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/remsha-bangash/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:bangashremsha0@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <a href="#recGrid">Recipes</a>
+      <a href="#favBtn">Favorites</a>
+      <a href="#randomBtn">Surprise Me</a>
+      </div>
+      <div class="f-col">
+        <h4>About</h4>
+        <a href="https://remshabangash.github.io" target="_blank" rel="noopener">Portfolio</a>
+        <a href="https://github.com/remshabangash" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:bangashremsha0@gmail.com">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap">
+        <span>&copy; 2026 Remsha Bangash</span>
+        <span><a href="https://www.linkedin.com/in/remsha-bangash/" target="_blank" rel="noopener" class="f-link">LinkedIn</a> &middot; <a href="https://github.com/remshabangash" target="_blank" rel="noopener" class="f-link">GitHub</a> &middot; <a href="mailto:bangashremsha0@gmail.com" class="f-link">Email</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.ASSISTANT_CONFIG = {
+      name: 'Chef',
+      avatar: 'C',
+      accent: '#22c55e',
+      accent2: '#eab308',
+      dark: true,
+      greeting: 'Welcome to RecipeBox! I\u2019m Chef — ask me for a quick meal idea, how to use favorites, or a cooking tip.',
+      fallback: 'I can suggest dishes, explain the filters, or give cooking tips. Try \u201cquick dinner\u201d, \u201chow do favorites work\u201d or \u201ccooking tip\u201d.',
+      chips: ['Quick dinner idea', 'Cooking tip', 'How do favorites work?'],
+      knowledge: [
+        { regex: /^(hi|hello|hey)\b/, reply: 'Hello chef! \u{1F37D}\uFE0F Ask me for a quick meal idea or a cooking tip.' },
+        { regex: /^(thank|thanks)\b/, reply: 'Bon app\u00e9tit! Anything else?' },
+        { keys: ['quick', 'easy', 'fast'], reply: 'Quick ideas: 15-min Garlic Butter Pasta, Veggie Stir-fry, Greek Salad, or Pancakes. Filter by Breakfast/Lunch/Dinner and pick the shortest one!' },
+        { keys: ['tip', 'trick', 'how to cook'], reply: 'Chef\u2019s tips: salt your water like the sea, rest your meat 5 minutes before cutting, and taste as you go — recipes are guides, not laws!' },
+        { keys: ['favorite', 'fav', 'save', 'bookmark'], reply: 'Tap the heart on any recipe card to save it, then open \u201cFavorites\u201d in the top bar. Your saves live in this browser.' },
+        { keys: ['vegan', 'vegetarian', 'plant'], reply: 'Plant-based picks: Chickpea Curry, Vegan Buddha Bowl, Avocado Toast, and Berry Smoothie Bowl — filter by \u201cVegan\u201d!' },
+        { keys: ['dessert', 'sweet'], reply: 'Sweet tooth? Try Chocolate Lava Cake, Berry Smoothie Bowl, or Banana Bread — filter by \u201cDessert\u201d.' },
+        { keys: ['who made', 'about', 'project'], reply: 'RecipeBox was built by Remsha Bangash with vanilla HTML, CSS and JavaScript.' }
+      ]
+    };
+  </script>
+  <script src="_shared/assistant.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
